@@ -1,7 +1,7 @@
 package com.serilum.customcredits;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.customcredits.forge.config.IntegrateForgeConfig;
 import com.serilum.customcredits.forge.events.ForgeCommandEvents;
 import com.serilum.customcredits.util.Reference;

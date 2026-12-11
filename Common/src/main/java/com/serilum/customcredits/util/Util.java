@@ -1,6 +1,6 @@
 package com.serilum.customcredits.util;
 
-import com.natamus.collective.functions.DataFunctions;
+import com.serilum.collective.functions.DataFunctions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import org.apache.commons.io.FileUtils;

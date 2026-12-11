@@ -1,7 +1,7 @@
 package com.serilum.customcredits;
 
-import com.natamus.collective.config.DuskConfigCustomFile;
-import com.natamus.collective.globalcallbacks.MainMenuLoadedCallback;
+import com.serilum.collective.config.DuskConfigCustomFile;
+import com.serilum.collective.globalcallbacks.MainMenuLoadedCallback;
 import com.serilum.customcredits.config.ConfigHandler;
 import com.serilum.customcredits.data.Constants;
 import com.serilum.customcredits.util.Reference;

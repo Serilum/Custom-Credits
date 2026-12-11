@@ -3,7 +3,7 @@ package com.serilum.customcredits;
 import com.serilum.customcredits.fabric.cmds.FabricCommandCredits;
 import net.fabricmc.api.ClientModInitializer;
 import com.serilum.customcredits.util.Reference;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.ShouldLoadCheck;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 
 
