@@ -1,7 +1,12 @@
 package com.serilum.customcredits.util;
 
 import com.natamus.collective.functions.DataFunctions;
+import com.serilum.customcredits.data.Constants;
+import com.serilum.customcredits.data.Variables;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.WinScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
@@ -25,6 +30,37 @@ public class Util {
 
 	public static final String postCreditsFilePath = dirpath + File.separator + "postcredits.txt";
 	public static final File postCreditsFile = new File(postCreditsFilePath);
+
+	public static void showCredits(boolean showPoem, boolean showCredits, boolean showPostCredits) {
+		Constants.mc.schedule(() -> {
+			Variables.showPoem = showPoem;
+			Variables.showCredits = showCredits;
+			Variables.showPostCredits = showPostCredits;
+
+			boolean showEndScreen = showPoem || showPostCredits;
+			Constants.mc.gui.setScreen(new WinScreen(showEndScreen, () -> {
+				Constants.mc.gui.setScreen(null);
+			}));
+		});
+	}
+
+	public static boolean showCreditsFromActionBar(Component actionBarText) {
+		if (!(actionBarText.getContents() instanceof TranslatableContents translatableContents)) {
+			return false;
+		}
+
+		switch (translatableContents.getKey()) {
+			case "customcredits.show.all" -> showCredits(true, true, true);
+			case "customcredits.show.poem" -> showCredits(true, false, false);
+			case "customcredits.show.credits" -> showCredits(false, true, false);
+			case "customcredits.show.postcredits" -> showCredits(false, false, true);
+			default -> {
+				return false;
+			}
+		}
+
+		return true;
+	}
 
 	public static void createDefaultFiles() throws IOException {
 		Minecraft mc = Minecraft.getInstance();
