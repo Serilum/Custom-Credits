@@ -10,8 +10,24 @@ public class FabricCommandCredits {
 		dispatcher.register(ClientCommands.literal("credits")
 			.then(ClientCommands.literal("show")
 			.executes((command) -> {
-				return CommandCredits.show();
+				return CommandCredits.show(false, true, false);
+			})
+			.then(ClientCommands.literal("all")
+			.executes((command) -> {
+				return CommandCredits.show(true, true, true);
 			}))
+			.then(ClientCommands.literal("poem")
+			.executes((command) -> {
+				return CommandCredits.show(true, false, false);
+			}))
+			.then(ClientCommands.literal("credits")
+			.executes((command) -> {
+				return CommandCredits.show(false, true, false);
+			}))
+			.then(ClientCommands.literal("postcredits")
+			.executes((command) -> {
+				return CommandCredits.show(false, false, true);
+			})))
 		);
 	}
 }
