@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.serilum.customcredits.config.ConfigHandler;
+import com.serilum.customcredits.data.Variables;
 import com.serilum.customcredits.util.Util;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
@@ -47,10 +48,20 @@ public abstract class WinScreenMixin extends Screen {
 		if (!ConfigHandler.showMinecraftLogoInCredits) {
 			this.scroll = 100;
 		}
+
+		isPostCredits = false;
+		Variables.showPoem = true;
+		Variables.showCredits = true;
+		Variables.showPostCredits = true;
 	}
 
 	@Inject(method = "addCreditsFile(Ljava/io/Reader;)V", at = @At(value = "HEAD"), cancellable = true)
 	private void addCreditsFile(Reader oldReader, CallbackInfo ci) throws IOException {
+		if (!Variables.showCredits) {
+			ci.cancel();
+			return;
+		}
+
 		Reader reader = null;
 		if (Util.creditsFile.isFile()) {
 			reader = new BufferedReader(new FileReader(Util.creditsFilePath, StandardCharsets.UTF_8));
@@ -100,6 +111,17 @@ public abstract class WinScreenMixin extends Screen {
 
 	@Inject(method = "addPoemFile(Ljava/io/Reader;)V", at = @At(value = "HEAD"), cancellable = true)
 	private void addPoemFile(Reader oldReader, CallbackInfo ci) throws IOException {
+		boolean isPartShown = Variables.showPoem;
+		if (isPostCredits) {
+			isPartShown = Variables.showPostCredits;
+		}
+
+		if (!isPartShown) {
+			isPostCredits = true;
+			ci.cancel();
+			return;
+		}
+
 		Reader reader = null;
 		if (!isPostCredits) {
 			if (Util.poemFile.isFile()) {
